@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass{report}
 
 \usepackage{amsmath}
 \usepackage{graphicx}
@@ -9,6 +9,7 @@
 \usepackage{amssymb}
 \usepackage{cancel}
 \usepackage{multicol}
+\usepackage{hyperref}
 
 
 % Set up page
@@ -106,9 +107,10 @@ Krasniqi MAT044 \\ Page \thepage \space of \pageref{LastPage}
 \tableofcontents
 
 \newpage
+\chapter{5 Polynomials and Exponents}
 \begin{multicols}{2}
 \section{Review}
-A few classes we discussed a few important topics. 
+A few classes ago we discussed a few important topics. 
 \subsection{Exponent Rules}
 We introduced exponents and learned some important rules regarding them.
 \begin{theorembox} [Product Rule]
@@ -349,4 +351,94 @@ Applying our rules of exponents shows that we can just multiply the base numbers
 \end{examplebox}
 
 \end{multicols}
+\chapter{6 Factoring and Solving Equations by Factoring} 
+\begin{multicols}{2}
+  
+
+\section{6.1: Greatest Common Factors and Factoring by Grouping (12.1)}
+
+\subsection{Factor vs Multiple}
+Let's review some vocabulary. 
+The \textbf{factors} of an integer are the integers that divide that number with no remainder.
+The \textbf{multiples} of an integer are the numbers obtained by multiplying that number by any integer. 
+\begin{examplebox}
+  \[\text{Factors}(12) = \{1,2,3,4,6,12\}\]
+  \[\text{Multiples}(12) = \{... ,12, 24, 36,48, ... \}\]
+\end{examplebox}
+
+\subsection{Other Review}
+Let's also recall that we can write any integer as a unique product of prime numbers, we call that the numbers "prime factorization"
+\begin{examplebox}
+  \[\text{PF}(18) = 2*3*3\]
+  \[\text{PF}(40) = 2*2*2*5\]
+\end{examplebox}
+Finally lets also recall the definition of the greatest common factor vs other common factors. 
+\begin{examplebox}
+  \[\text{Factors}(42) = \{1,2,3,6,7,14,21,42\}\]
+  \[\text{Factors}(56) = \{1,2,4,7,8,14,28,56\}\]
+  Which have the common factors $\{1,2,7,14\}$
+  \[\text{GCF}(42,56) = 14\]
+\end{examplebox}
+
+\subsection{Factors of Polynomials}
+All the concepts we have discussed have analogous in the polynomials.
+For example, we can find the greatest common factor of two or more monomials just by determining all the numbers they have in common.
+Note, we have to treat variables as though they are prime numbers since, for all we know, they are in-fact prime.
+\begin{examplebox}
+  Find the GCF of the following monomials
+  \[\text{GCF}(16,40,64) = (2^4) \cap (2^3*5) \cap (2^6)=2^3=8\]
+  \[\text{GCF}(26xy^2,39x^2y) = (2*13*x*y^2) \cap (3*13*x^2*y) \]\[= 13*x*y\]
+  \[\text{GCF}(6(a-b),15(a-b)^3) \]\[= (2*3*(a-b)) \cap (3*5*(a-b)^3) \]\[= 3(a-b)\]
+\end{examplebox} 
+Now there is a strong reason for doings this.
+If we find the greatest common factor of a group of polynomials, it often lets use reduce the polynomial into a simpler form.
+Basically if we have the sum of a few monomials, we can find the GCF and then "undistribute" that number to create a simpler factored version of the polynomial.  
+\begin{examplebox}
+  Factor out the greatest common factor:
+  \[b^2-6b=b(b-6)\]
+  \[5z^2+10z^4-15z^3-45z^5 = 5z^2(1+2z^2-3z-9z^3)\]
+\end{examplebox}
+Sometimes the GCF for a polynomial can be negative, we have to be cautious about the signs when factor negatives.
+\begin{examplebox}
+  \[-2y^2+10y-14 = -2(y^2-5y+7)\]
+  \[14m^2-16m^3-24m^4 = -2m^2 (-7+8m+12m^2)\]
+\end{examplebox}
+Sometimes the GCF is a binomial, instead of a monomial.
+These types of problems can get a little tricky. 
+\begin{examplebox}
+  \[a(a-5)+6(a-5) = ab+6b=b(a+6)=(a-5)(a+6)\]
+  \[s^2(s^2+1)+4s(s^2+1)+7(s^2+1) = (s^2+1)(s^2+4s+7)\]
+\end{examplebox}
+\subsubsection{Factoring By Grouping}
+Now we can introduce \textbf{Factoring By Grouping}
+For factoring by grouping we are going to group terms in a polynomial based on similarities they have.
+Afterwards we are going to factor the greatest common factor out of them and then factor out the greatest common binomial terms if any. 
+\begin{examplebox}
+  \[mn-3n+2m-6=n(m-3)+2(m-3) \]\[=(n+2)(m-3) \]
+\end{examplebox}
+When in doubt we can always multiply everything back out to verify that it works. 
+\[(n+2)(m-3)=nm-3n+2m-6\]
+Some more examples:
+\begin{examplebox}
+  \[x^3-x^2-5x+5 = x^2(x-1)-5(x-1)=(x^2-5)(x-1)\]
+  \[6yz -8y -9z +12 = 2y(3z-4)-3(3z-4)\]\[=(2y-3)(3z-4)\]
+\end{examplebox}
+
+
+\section{6.2: Factoring Trinomials of the Form $x^2+bx+c$}
+
+\section{6.3: Factoring Trinomials of the Form $ax^2+bx+c$}
+
+\section{6.4: Factoring Special Products (12.4)}
+
+\section{6.5: Summary of Factoring Techniques (12.5)}
+
+\end{multicols}
+
+\chapter{Exam 3}
+\begin{multicols}{2}
+  
+\end{multicols}
+
+
 \end{document}
