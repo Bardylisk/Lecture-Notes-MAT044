@@ -1,0 +1,352 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{amssymb}
+\usepackage{cancel}
+\usepackage{multicol}
+
+
+% Set up page
+\usepackage[a4paper, left=0.8in, right=0.8in, top=1in, bottom=1in]{geometry}
+
+% Generate command for automatically adding MATLAB .m files to document
+\usepackage{listings}
+\lstdefinestyle{matlabstyle}{ % Define format of MATLAB code snippets
+  language=Matlab,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{orange},
+  breaklines=true,
+  frame=single,
+  captionpos=b,
+}
+
+\newcommand{\includematlabfile}[1]{ % Create command to read a .m file
+  \lstinputlisting[style=matlabstyle]{#1}
+}
+\renewcommand{\inf}{\infty}
+\setcounter{secnumdepth}{-1}
+
+\usepackage[most]{tcolorbox}
+
+% --- Define custom boxes ---
+\tcbset{
+  colback=white,         % Background color
+  colframe=black,        % Border color
+  fonttitle=\bfseries,   % Bold title
+  colbacktitle=white,    % White title block
+  coltitle=black,        % Title color
+  sharp corners,
+  boxrule=0.8pt,         % Border thickness
+  before skip=5pt,
+  after skip=10pt,
+  enhanced,
+}
+
+% Definition box
+\newtcolorbox{definitionbox}[1][]{title=Definition: {#1},colframe=red!60!black, colback=red!5, colbacktitle=red!5}
+
+% Theorem box
+\newtcolorbox{theorembox}[1][]{title=Theorem: {#1}, colframe=blue!60!black, colback=blue!5, colbacktitle=blue!5}
+
+% Example box
+\newtcolorbox{examplebox}[1][]{title=Example: {#1}, colframe=green!60!black, colback=green!5, colbacktitle=green!5, breakable}
+
+
+% Create command for replacing dashes with spaces for use in the title.
+\usepackage{xstring}
+\StrSubstitute{\jobname}{-}{ }[\thetitle] % Replace dashes and store in \thetitle 
+
+% Center title in title page
+\usepackage{titling}
+\renewcommand\maketitlehooka{\null\mbox{}\vfill}
+\renewcommand\maketitlehookd{\vfill\null}
+
+\newcommand\lgdiv[2]{%
+$\strut#1$\kern.25em\smash{\raise.3ex\hbox{$\big)$}}$\mkern-8mu
+        \overline{\enspace\strut#2}$}
+
+% Define title and author
+\title{\thetitle}
+\author{Beqir Krasniqi}
+
+% Pack that allows you to query last page number
+\usepackage{lastpage}
+
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt} % Removes bar below header
+\fancyhf{} % clear all header and footer fields
+\fancyhead[R]{
+Krasniqi MAT044 \\ Page \thepage \space of \pageref{LastPage}
+} % top left
+\fancyhead[L]{\nouppercase{\leftmark}}
+% Add the long bar under the header
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{%
+    \color{black}\leaders\hrule height 1pt\hfill
+  }%
+}
+
+
+\begin{document}
+
+\begin{titlingpage}
+\maketitle % Define title page
+\end{titlingpage}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+\begin{multicols}{2}
+\section{Review}
+A few classes we discussed a few important topics. 
+\subsection{Exponent Rules}
+We introduced exponents and learned some important rules regarding them.
+\begin{theorembox} [Product Rule]
+  Product Rule: If we are multiplying two numbers with exponents we the same base we can simply add their exponents.
+  \[a^n*a^m = a^{n+m}\]
+\end{theorembox}
+\begin{theorembox} [Power Rule]
+  When raising a number with an exponent to another exponent, 
+  the effect is equivalent to raising the base to the product of the two exponents.
+  \[(a^n)^m = a^{n*m}\]
+\end{theorembox}
+\begin{theorembox} [Product to a Power Rule]
+  When raising the product of two numbers to an exponent, 
+  the effect is equivalent to taking the product of the two factors each raised to the same power.
+  \[(a*b)^n = a^n * b^n\]
+  This is similar to the distributive property. 
+  The distributive property lets us distribute multiplication over addition, the Product to a Power Rule rule lets us distribute exponents over multiplication.
+\end{theorembox}
+
+\subsection{Multiplying Monomials}
+We learned to multiply Monomials (or mononomials) which are just terms of an expression. 
+We learned that we can multiply the coefficients and each of the variables separately and just regroup them.
+\begin{examplebox} [Multiplying Monomials]
+  \[(7a^2b^5)*(-2a^3b^4) = (7*-2)*(a^2*a^3)*(b^5*b^4) \]\[= -14a^5b^7\]
+\end{examplebox} 
+
+\subsection{Multiplying Polynomials}
+Finally we discussed multiplying polynomials and introduced the FOIL method for binomials
+\begin{theorembox}[FOIL]
+  When multiplying two binomial terms we can multiply by
+  \textcolor{red}{First (F)}, 
+  \textcolor{blue}{Outer (O)}, 
+  \textcolor{brown}{Inner (I)}, 
+  \textcolor{green!60!black}{Last (L)}, 
+  \[(a+b)(c+d) = \textcolor{red}{a*c} 
+  + \textcolor{blue}{a*d} 
+  + \textcolor{brown}{b*c} 
+  + \textcolor{green!60!black}{b*d}\]
+\end{theorembox}
+
+\section{5.4: Dividing Monomials and Related Exponent Rules (11.4)}
+We are going to learn a similar set of exponent rules for division.
+\subsection{Quotient to a Power Rule}
+These will be very analogous to the multiplication rules. 
+\begin{theorembox}[Quotient to a Power Rule]
+  Analogous to the Product to a Power Rule, if I am dividing two numbers and their quotient is raised to an exponent,
+  then I can get the same outcome by applying the exponent to each number first and then dividing. 
+  \[\left( \frac{a}{b} \right)^n = \frac{a^n}{b^n}\]
+\end{theorembox}
+Let's do some examples
+\begin{examplebox}[Quotient to a Power Rule]
+  \[\left( \frac{3}{2} \right)^4 = \frac{3}{2}*\frac{3}{2}*\frac{3}{2}*\frac{3}{2} = \frac{3*3*3*3}{2*2*2*2} = \frac{3^4}{2^4}\]
+  \[\left( \frac{4}{9}\right)^2 = \frac{16}{81}\]
+  \[\left( -\frac{a^3}{b^{10}}\right)^5 = -\frac{a^{15}}{b^{50}}\]
+  \[\left( \frac{2mn^2}{q^3}\right)^4 = \frac{16m^4n^8}{q^{12}}\]
+\end{examplebox}
+
+\subsection{Quotient Rule}
+We saw that multiplying two numbers with the same bases is the same as adding their exponents.
+Similarly, dividing two numbers with the same base can be done by subtracting their exponents.
+\begin{theorembox} [Quotient Rule]
+  \[\frac{a^m}{a^n} = a^{m-n}\]
+\end{theorembox}
+Lets do some examples \\
+\begin{examplebox}[Quotient Rule]
+ \[\frac{y^6}{y^2} = \frac{y*y*y*y*y*y}{y*y} \]\[ = \frac{y*y*y*y*\cancel{y*y}}{\cancel{y*y}}= y*y*y*y=y^4 = y^{6-2}\]
+ \[\frac{x^{20}}{x^{14}} = x^6\]
+ \[\frac{9a^4}{27a} = \frac{3^2a^4}{3^3a^1} = 3^{2-3}a^{4-1} = 3^{-1}a^3=\frac{a^3}{3}\]
+ \[\frac{-36x^2y^5}{24xy^4}=-\frac{3}{2}xy\]
+\end{examplebox}
+
+\subsection{Zero Exponent}
+It is worth noting that the special case dividing exponents.
+What happens if the to exponents are the exact same?
+\[\frac{y^3}{y^3}=y^{3-3}=y^0\]
+We should note, any number to the zeroth power is just 1. $y^0=1$
+\begin{examplebox}
+  \[\left( \frac{2}{5}\right)^0 = \frac{1}{1}=1\]
+  \[14^0*3^0*10 = 1 * 1 * 10 = 10\]
+  \[-11xy^0=-11x\]
+\end{examplebox}
+
+\subsection{Negative Exponents}
+Using the fact that $a^0=1$, we can now also define negative exponents.
+If I have a negative exponent I can always rewrite it as:
+\[a^{-2}= a^{0-2} = \frac{a^0}{a^2}=\frac{1}{a^2}\]
+
+More generally,
+\begin{theorembox} [Negative Exponents]
+  A negative exponent can be thought of as division by the base to the opposite (i.e. positive) exponent. 
+  \[a^{-n} = \frac{1}{a^n}\]
+\end{theorembox}
+If $a$ happens to be a fraction, we can just take its reciprocal (AKA flip it over)
+\[ \left(\frac{7}{8}\right)^{-2} = \left(\frac{8}{7}\right)^{2}\]
+The reciprocal of a fraction is the equivalent to dividing by that fraction, as we have seen.
+
+\begin{examplebox}
+  \[k^{-2} = \frac{1}{k^2}\]
+  \[-7z^{-5} = \frac{-7}{z^5}\]
+  We have to be careful with the previous one, 
+  if an exponent is applied to a product of terms, 
+  it only applies to the term it is directly applied on.
+  This is a result of PEMDAS, remember we do exponents before multiplication unless parenthesis are involved. 
+  \[4^{-2}-2^{-3} = \frac{1}{4^2}-\frac{1}{2^3}=\frac{1}{16}-\frac{1}{8}=-\frac{1}{16}\]
+  \[\left(\frac{-5}{3b^2}\right)^{-3}=\left(\frac{3b^2}{-5}\right)^{3}=\left(\frac{27b^6}{-125}\right)\]
+  \[\frac{9}{4t^{-1}}=\frac{9t}{4}\]
+  \[\frac{9}{(4t)^{-1}}=9*4*t=36t\]
+\end{examplebox}
+
+Page 792 of the textbook has a nice summary of all the rules of exponents we've discussed in this course. 
+
+\subsection{Putting it All Together}
+Let's now do some examples where we apply all the rules of exponents we have learned.
+\begin{examplebox}
+  \[\left(\frac{3}{5}ab^{-3} \right) \left( \frac{5}{3}a^{-1}b^3\right)=1\]
+  \[\frac{30ab^{-4}}{15a^{-1}b^{-2}}=\frac{2a^2}{b^2}\]
+  \[5a^3b^{-4}\left(\frac{2ab^{-1}}{b^{-2}}\right)^2 = 5a^3b^{-4}\left(\frac{4a^2b^{-2}}{b^{-4}}\right)=\frac{20a^5}{b^2} \]
+\end{examplebox}
+
+\section{5.5: Polynomial Division (11.5)}
+First we should refresh on the vocabulary of division.
+\begin{definitionbox} [Division Terminology]
+  \[
+  \begin{matrix}
+    \text{Dividend} \rightarrow \\
+    \text{Divisor} \rightarrow 
+  \end{matrix}
+  \frac{28}{7} = 4 \leftarrow \text{Quotient}
+  \]
+  A remainder is the smallest amount that cannot be represented as an integer.
+  The remainder can be represented using a fraction.
+  \[\frac{29}{7} = 4 + \frac{1}{7} \begin{matrix}
+    \leftarrow \text{Remainder} \\ {} 
+  \end{matrix}\]
+\end{definitionbox}
+\subsection{Dividing by Monomials}
+Dividing by a monomial largely just means making use of the exponent rules we previously discussed.
+One thing to note is that we can always break fractions up over a plus or minus in the numerator. 
+\[\frac{a+b}{c} = \frac{a}{c} + \frac{b}{c}\]
+This is a result of the distributive property, we can think of dividing by $c$ as multiplying by $\frac{1}{c}$ 
+and then we can apply the distributive property. 
+\begin{examplebox}
+  \[\frac{3x^3-6x^2}{3x^2} = \frac{3x^3}{3x^2}-\frac{6x^2}{3x^2} = x-2\]
+  \[\frac{16a^2-12a^4+8a^3}{20a^3} = \frac{4}{5}a^2 - \frac{3}{5}a+\frac{2}{5}=\frac{4a^2-3a+2}{5}\]
+  We could simplify the previous problem by just canceling out the greatest common factors.
+  Lets do that for the next one. 
+  \[\frac{-5y^2+15y^4-15y^5}{5y^2}=-1+3y^2-3y^3\]
+  \[\frac{16m^2n^3-24m^4n^3}{-8m^3n^4}=-2m^{-1}n^{-1}+3mn^{-1}\]
+\end{examplebox}
+Notice that in the final example, the result is no longer a polynomial since we have negative exponents.
+Adding, subtracting, and multiplying polynomials will always give a polynomial. 
+Dividing polynomials may not result in a polynomial. 
+This is analogous to integers, adding, subtracting, and multiplying integers will always result in another integer.
+Dividing integers however can result in rational numbers. 
+
+\subsection{Dividing by Binomials}
+Dividing a polynomial by a binomial is significantly more involved. 
+Please note we \textbf{cannot} break fractions over the denominator.
+\[\frac{a}{c+d} \neq \frac{a}{c} + \frac{a}{d}\]
+This is a very common error. 
+Instead we are going to have to use \emph{Polynomial Long Division}. 
+\begin{examplebox}
+  \[
+  \begin{array}{r}
+    x+4\phantom{)}   \\
+    x-2{\overline{\smash{\big)}\,x^2+2x+3\phantom{)}}}\\
+    \underline{-~\phantom{(}(x^2-2x)\phantom{-b)}}\\
+    0+4x+3\phantom{)}\\ 
+    \underline{-~\phantom{()}(4x-8)}\\ 
+    0+11\phantom{)}
+  \end{array}\]
+  The quotient for this operation is $x+4+\frac{11}{x-2}$
+  \[(x^2-9x+20)\div(x-4)\]
+  \[(x^2+4x-32)\div(x-4)\]
+  \[(x^3-7x^2+15x-11)\div(x-3)\]
+  \[(3x^4+7x^3-5x^2+8x+12)\div(x+3)\]
+  \[(64x^6-27)\div(4x^2-3)\]
+  \[(-24+x^2+x)\div(5+x)\]
+\end{examplebox}
+Finally, lets work on problem 92 from page \textbf{803}
+
+\section{5.6: Scientific Notation (11.6)}
+This last section doesn't quite fit in with the topic of polynomials but it is very related to the exponent rules we have been discussing.
+Let's just quickly review powers of $10$
+\[10^1 = 10 \qquad 10^2 = 100 \qquad 10^3 = 1000\]
+Raising $10$ to any positive power is just a one with that many zeros after it.
+Going the other way,
+\[10^0 = 1\]
+\[10^{-1} = 0.1 \qquad 10^{-2} = 0.01 \quad 10^{-3} = 0.01\]
+
+\subsection{Defining Scientific Notation}
+The mass of the sun is 1,989,000,000,000,000, 000,000,000,000,000 kg.
+That number is difficult to even write and even more difficult to understand. 
+Our standard number format stops being useful for numbers this large.
+For very small numbers something similar happens where we have a lot 0.000...
+Scientists often have to deal with really large or really small numbers and so they invented a notation that works better for representing these types of numbers.
+\begin{definitionbox}[Scientific Notation]
+  A number is in scientific notation if it is written in the form:
+  \[x*10^N\]
+  Where $1 \leq x < 10$, and $N \in \mathbb{Z}$ is called the \emph{Order of Magnitude}
+\end{definitionbox}
+The mass of the sun can be written in scientific notation as $1.989*10^{30}$ kg.
+The mass of a dust particle is 0.000\textcolor{red}{000}000753 kg, or $7.53*10^{-10}$.
+On a calculator this is often written as
+\[7.53 \text{\begin{scriptsize }
+  E
+\end{scriptsize }}-10 \]
+We are not going to use that notation but just know that the small E is "10 to the power of"
+
+\subsection{Converting to Scientific Notation}
+Converting from a decimal number to scientific notation is as easy as just counting the number of zeros.
+It is best demonstrated just using some examples.
+\begin{examplebox}
+  \[8,000,000,000 = 8 \times 10^9\]
+  \[0.0000283 = 2.83 ( 10^{-5})\]
+  \[0.000201 = 2.01 \times 10^{-4}\]
+\end{examplebox}
+
+\subsection{Converting from Scientific Notation}
+Going from scientific notation to decimal numbers is also pretty straight forward. 
+We just move the decimal place either to the left or right by an amount indicated by the order of magnitude.
+\begin{examplebox}
+  \[3.75(10^2) = 375\]
+  \[5*10^{-4} = 0.0005\]
+  \[5.4*10^5 = 540,000\]
+  \[7 \times 10^8 = 700,000,000\]
+\end{examplebox}
+
+\subsection{Multiplying and Dividing in Scientific Notation}
+Multiplying numbers in scientific notation is especially easy. 
+Applying our rules of exponents shows that we can just multiply the base numbers and then add the orders of magnitude.
+\begin{examplebox}
+  \[(3*10^{-4})*(8*10^{-5})=3*8 * 10^{-4+(-5)} \]\[= 24*10^{-9} = 2.4*10^{-8}\]
+  We just have to do that final step to convert the problem back into proper scientific notation.
+  \[(4*10^7)(2.5*10^{-4}) = 10*10^{3}=1*10^{4}\]
+  \[4.8*10^7 \div (1.2 \times 10^2) = 4 * 10^5\]
+  \[\frac{2.4 \times 10^{10}}{2 \times 10^4 * 6 \times 10^{-6}} \] \[= 0.2 \times 10^{10-4 -(-6) }= 0.22 \times 10^{12}= 2 \times 10^{11} \]
+\end{examplebox}
+
+\end{multicols}
+\end{document}
