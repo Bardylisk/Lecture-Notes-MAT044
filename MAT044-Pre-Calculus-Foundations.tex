@@ -9,7 +9,7 @@
 \usepackage{amssymb}
 \usepackage{cancel}
 \usepackage{multicol}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 
 % Set up page
@@ -95,6 +95,15 @@ Krasniqi MAT044 \\ Page \thepage \space of \pageref{LastPage}
   }%
 }
 
+\setlist[enumerate]{
+    label=\alph*),
+    nosep
+}
+
+\setlist[itemize]{
+  nosep
+}
+
 
 \begin{document}
 
@@ -109,6 +118,7 @@ Krasniqi MAT044 \\ Page \thepage \space of \pageref{LastPage}
 \newpage
 \chapter{5 Polynomials and Exponents}
 \begin{multicols}{2}
+
 \section{Review}
 A few classes ago we discussed a few important topics. 
 \subsection{Exponent Rules}
@@ -292,6 +302,7 @@ Instead we are going to have to use \emph{Polynomial Long Division}.
 \end{examplebox}
 Finally, lets work on problem 92 from page \textbf{803}
 
+
 \section{5.6: Scientific Notation (11.6)}
 This last section doesn't quite fit in with the topic of polynomials but it is very related to the exponent rules we have been discussing.
 Let's just quickly review powers of $10$
@@ -426,19 +437,1042 @@ Some more examples:
 
 
 \section{6.2: Factoring Trinomials of the Form $x^2+bx+c$}
+We are going to start this section off by defining some special types of polynomials.
+Remember that the \emph{order} of a polynomial is the highest variable exponent. 
+Additionally, the Latin (or Greek) suffixes before the "nomial" part tell you how many terms there are in a polynomial.
+A monomial has one term, a binomial has two, a trinomial has 3, and for anything greater than 3 we just use the general "polynomial."
+Second order polynomials are very important in science and engineering and we have a special term for them:
+\begin{definitionbox} [Quadratic]
+  A \textbf{quadratic} is a 2nd order polynomial. 
+  The \textbf{Standard Form} of a quadratic is given by the expression
+  \[ax^2+bx+c\]
+  Where $a$,$b$, and $c$ are constants and $a \neq 0$.
+  The coefficient, $a$ of the highest power variable is called the \textbf{Leading Coefficient}.
+\end{definitionbox}
+For this section, we are only going to look at cases where $a=1$.
+It turns out there is a special way to factor these types of polynomials into two binomial terms.
+Let's think about what happens if I multiply two binomials of the following form:
+\[(x+n)(x+m)=x^2+(n+m)x+nm\]
+If we set $a=1$, $b=n+m$, and $c=nm$ we can see that this is in standard form. 
+More importantly for this section, we can go the other way to factor a trinomial into two binomials.
+\begin{theorembox} [Factoring a Quadratic with $a=1$]
+    Assuming we have a quadratic in standard form, 
+    if we can find an $n$, and $m$ that satisfy
+    \[n+m=b \qquad nm=c\]
+    Then we can factor the quadratic to:
+    \[x^2 + bx +c = (x+n)(x+m)\]
+    If there are no $n$ and $m$ that satisfy the equations, 
+    then we say the polynomial is \textbf{prime}
+\end{theorembox}
+Lets do some examples
+\begin{examplebox}
+  \[p^2+7p+6\]
+  \[n+m=7 \qquad nm = 6 \implies n=1, m=6\]
+  \[\therefore p^2+7p+6 = (p+6)(p+1)\]
+\end{examplebox}
+\begin{examplebox}
+  \[z^2-13z+36\]
+  Here note that $b$ is negative. 
+  The only way for $b$ to be negative but $c$ to be positive is if both $n,m$ are negative. 
+  \[(z-9)(z-4)\]
+\end{examplebox}
+\begin{examplebox}
+  \[y^2+6y-40\]
+  Here one of the numbers is negative but the other must be positive for their product to be negative.
+  Also since they sum to positive 6, the bigger (absolute value) number must be positive. 
+  Both conditions can be satisfied by
+  \[n=10, m=-4\]
+\end{examplebox}
+\textbf{Page 831} of the textbook has a table summarizing all possible positive and negative combinations. 
+
+\begin{center}
+  \begin{tabular}{| c | c |}
+    \hline
+    $\mathbf{b,c}$ & $\mathbf{m,n}$ \\ \hline \hline
+    $b>0$, $c>0$ & $m>0$, $n>0$ \\ \hline
+    $b<0$, $c>0$ & $m<0$, $n<0$ \\ \hline
+    $b>0$, $c<0$ & $m>0$, $n<0$, $|m|>|n|$ \\ \hline
+    $b<0$, $c<0$ & $m<0$, $n>0$, $|m|>|n|$ \\ \hline
+  \end{tabular}
+\end{center}
+
+Sometimes we'll have quadratics in more than one variable. 
+This is exactly the same process we just need to carry the second variable.
+\begin{examplebox}
+  \[x^2-14xy+24y^2\]
+  \[m+n=-14y, \qquad nm=24y^2\]
+  \[(x-2y)(x-12y)\]
+\end{examplebox}
+\begin{examplebox}
+  \[p^2+5pq-14q^2 = (p+7q)(p-2q)\]
+  \[m^2+16mn+18n^2 \rightarrow \text{Prime}\]
+\end{examplebox}
+The most complicated version of these problems is when the quadratic is hidden or in a non-standard form.
+We sometimes need to try factoring out the GCF of a set of terms before trying to factor using this process.
+\begin{examplebox}
+  \[8x^2z^2-56xz^2+80z^2 = 8z^2 (x^2-7x+10)\]
+  \[=8z^2(x-5)(x-2)\]
+  \[-3x^2 - 24x -48 = -3(x^2+8x+16)\]
+  \[=-3(x+4)^2\]
+  \[x^3-20x-8x^2=x(x^2-8x-20)\]
+  \[=x(x-10)(x+2)\]
+\end{examplebox}
+Finally to wrap it up, let's look at some word problems. 
+Let's look at problems 94 and 98 on \textbf{page 835}
 
 \section{6.3: Factoring Trinomials of the Form $ax^2+bx+c$}
+What we learned in the last section is great but it only works for a small subset of quadratics,
+those with leading coefficient of 1. 
+What do we do if $a \neq 1$? 
+
+We can factor them using the following sequence.
+Assume a quadratic in standard form:
+\[ax^2+bx+c\] 
+\begin{enumerate} [nosep]
+  \item Multiply $a*c$
+  \item Find the factors of $a*c$ that add to $b$
+  \[nm = ac \qquad n+m = b\]
+  \item Rewrite the expression as
+  \[ax^2 + nx + mx + c\] 
+  \item Break the problem into two groups and factor out the GCF of each.
+  \item If there is a common binomial, factor that out, otherwise the polynomial is prime. 
+\end{enumerate}
+This is best demonstrated with an example.
+\begin{examplebox}
+  \[3x^2+14x+15\]
+  \[nm=3*15=45 \qquad n+m=14 \rightarrow n=5,m=9\]
+  \[3x^2+5x+9x+15=x(3x+5)+3(3x+5)\]
+  \[=(x+3)(3x+5)\]
+\end{examplebox}
+Note that it should not matter how I place the $n$ and $m$, if something can be factored it will come up either way. 
+Let's do some more examples
+\begin{examplebox}
+  \[3x^2+22x+7=(3x+1)(x+7)\] 
+  \[20t^2+21t+4=(4t+1)(5t+4)\] % n+m=21 nm=80 20t^2+5t+16t+4=5t(4t+1)+4(4t+1)
+  \[18x^2+6xy-4y^2=(6x+4y)(3x-y)\] %nm=-72 n+m = 6 -> 72=2^3*3^2 -> m=2^2*3, n=-2^1*3 -> 18x^2-6xy+12xy-4y^2=6x(3x-y)+4y(3x-y)
+  \[-10y^2+47y+15=(-10y-3)(y-5)\] % -10y^2 +50y - 3y +15 = -10y(y-5)-3(y-5)
+\end{examplebox}
+Sometimes we can get away with just doing guess and check, this is especially the case if $a$ or $c$ are prime numbers.
+\begin{examplebox}
+  Consider
+  \[3x^2+16x+5\]
+  Since $a$ is prime, we know the binomial terms with the variable must be $3$ and $1$.
+  Since $c$ is prime, we know that the second terms must be $5$ and $1$. 
+  So we only have 2 options either:
+  \[(3x+5)(x+1) \text{ or } (3x+1)(x+5)\]
+  We can quickly multiply both out to see that the correct factorization is the second one. 
+\end{examplebox}
+Solve the next few examples using guess and check, list out all multiples of $a$ and $c$ in each case.
+\begin{examplebox}
+  \[11p^2-46p+8=(11p-2)(p-4)\]
+  \[3y^2+7yz-6z^2=(3y-2z)(y+3z)\]
+  \[-6x^2-3x+45\]
+  With the final example we start to see the limitations of the guess and check method. 
+\end{examplebox}
+For the rest of class let's just keep doing examples. 
+Let's see how many we can get through
+\begin{examplebox}
+  \[2x+12x^2-24\]
+  \[15x^2-4x+8\]
+  \[9x^3y+6x^2y+3xy\]
+  \[8x^2+14x-7\]
+  \[48x-74x^2+28x^3\]
+  \[10x^2(x-1)-x(x-1)-2(x-1)\]
+\end{examplebox}
 
 \section{6.4: Factoring Special Products (12.4)}
+We have looked at a lot of methods of factoring. 
+There are some special cases for factoring that are good to remember.
+
+\subsection{Perfect Square Trinomials}
+Recall that when we were multiplying binomials we saw that we get a very specific form when we are multiplying a binomial by itself.
+\[(px+q)^2=(px+q)(px+q)=p^2x^2+2pqx+q^2\]
+We called the result a \textbf{perfect square polynomial}.
+Well we can use this knowledge in reverse as well.
+If I am asked to factor a perfect square polynomial I can just look for the root.
+\begin{theorembox} [Factoring Perfect Square Polynomials]
+  The prime factorization of a perfect square trinomial is given by
+  \[=p^2x^2+2pqx+q^2 = (px+q)^2\]
+\end{theorembox}
+Notice both the $a$ and $c$ terms must be perfect squares and the $b$ term must be $2$ times the product of the square roots of both. 
+Lets look at some examples
+\begin{examplebox}
+  \[m^2+12m+36=(m+6)^2\]
+  \[16y^2-72y+81=(4y^2+9)^2\]
+  \[25k^2-70k+49=(5k-7)^2\]
+\end{examplebox}
+
+\subsection{Difference of Two Squares}
+The difference of two squares is a polynomial of the form 
+\[(px)^2-q^2\]
+Recall that when we were multiplying binomials, we got this form when multiplying a binomial by its \emph{conjugate}.
+\begin{theorembox} [Factoring the Difference of Two Squares]
+  The prime factorization of the difference of two squares is given by:
+  \[(px)^2-q^2=(px+q)(px-q)\]
+\end{theorembox}
+This factorization should be completely automatic, its really easy as long as you remember this form. 
+\begin{examplebox}
+  \[25m^2-9=(5m+3)(5m-3)\]
+  \[a^4-16=(a^2+4)(a^2-4)=(a^2+4)(a+2)(a-2)\]
+  \[36b^4-121a^2=(6b^2-11a)(6b^2+11a)\]
+\end{examplebox}
+Note the \textbf{sum} of two squares is always prime.
+
+\subsection{Sum and Difference of Two Cubes}
+This is one we have not seen before but it has a nice factoring method.
+\begin{theorembox} [Factoring Cubes]
+  The factorization of the sum or difference of two cubes is given by
+  \[x^3\pm a^3 = (x \pm a)(x^2 \mp ax +a^2)\]
+\end{theorembox}
+Let's look at some examples. 
+\begin{examplebox}
+  \[8v^3+1\]
+  \[64r^3-125s^3\]
+  \[40x^3+135y^6=5(8x^3+27y^6)\]
+\end{examplebox}
+
+\subsection{Mixed Special Product Factorization}
+This subsection is a mixed set of examples from the previous 3 subsections
+\begin{examplebox}
+  \[50+20x+2x^2\]
+  \[16a^2 b^2-25a^4 b^2\]
+  \[p^2+4p-96\]
+  \[ 8x^2+16x-64 \]
+  \[	3x^2+18x+27 \]\[  54b^5-16b^2  \]\[  18x^2-24x^3+8x^4  \]\[  m^3+2m^2-25m-50\]
+\end{examplebox}
 
 \section{6.5: Summary of Factoring Techniques (12.5)}
+Page \textbf{853} of our textbook has a great summary of all the methods we've used for factoring polynomials.
+We can do a few more examples here:
+\begin{examplebox}
+  \[	x^2-256 \]\[  x^2-xy-30y^2  \]\[  3y^2-8y+3 \]\[  2x^3-x^2-18x+9 \]\[  6s^2 t^2+st-1 \] 
+	\[ 3y^2+6y+3 \]\[  8x^6+125y^3  \]\[  x^2 (x+y)-16(x+y)  \]\[  4x-2x^2-2x^3  \]
+	\[ 6x^4+3x^3-24x^2-12x  \]\[  14+53r^3+14r^6  \]
+
+\end{examplebox}
+
 
 \end{multicols}
 
+\iffalse
 \chapter{Exam 3}
 \begin{multicols}{2}
   
 \end{multicols}
+\fi
 
+\chapter{7 Rational Expressions and Functions}
+\begin{multicols}{2}
+  
+  \section{7.1: Simplifying, Multiplying, and Dividing Rational Expressions (13.1,13.2)}
+  In previous classes, we introduced rational numbers and we said that they are just the \emph{ratio} of two integers.
+  \[Q = \frac{a}{b} \qquad (a,b) \in \mathbb{Z}\]
+  We can define rational expressions similarly:
+  \begin{definitionbox} [Rational Expression]
+    A \textbf{rational expression} is the set of all expressions that can be represented as the quotient (or ratio) of two polynomials.
+    \[R(x) = \frac{p(x)}{q(x)} \qquad (p(x),q(x)) \in \mathbb{P}\]
+  \end{definitionbox}
+  For example, a rational expression might be
+  \[\frac{x-3}{4x-1}\]
+  Since $1$ is a polynomial, any polynomial itself is also a rational function.
+
+  \subsection{Evaluating Rational Expressions}
+  Since rational expressions are expressions, they can be evaluated.
+  To evaluate any expression means plugging in numbers for the variables.
+  \begin{examplebox}
+    Evaluate 
+    \[\frac{a^2-2a}{a-4}\]
+    at $a=5, a=-1,$ and $a=-4$
+    \[a= 5 \implies \frac{25-10}{5-4}=15\]
+    \[a=-1 \implies \frac{1+2}{-1-4}=-\frac{3}{5}\]
+    \[a=-4 \implies \frac{16+8}{-4-4}=-3\]
+  \end{examplebox}
+
+  \subsection{Undefined Values}
+  Rational expressions can become undefined for some values of variables.
+  Remember if we divide by 0 we get an undefined result.
+  It is often important to find values for which an expression is undefined.
+  Any value that causes the denominator to be 0 causes the expression to become undefined. 
+  We say the values of the variable that cause the denominator to be 0 are outside of the domain of the expression.
+
+  \begin{examplebox}
+    \[\frac{5m^3}{m+8}\implies m+8\neq 0 \implies m\neq-8\]
+    \[\frac{3h+2}{h^3+5h^2+4h} \implies h^3+5h^2+4h \neq 0 \]\[ h \neq \{0,-1,-4\}\]
+  \end{examplebox}
+
+
+  \subsection{Simplifying Rational Expressions}
+  We can also simplify a rational expression by factoring each polynomial that makes it up and dividing common factors.
+  Note we still have to note what values are outside of the domain \textbf{before} canceling. 
+  This is a very common error.
+  \begin{examplebox}
+    \[\frac{6p^2+3p}{3p}\]
+    \[\frac{4-z}{z-4}\]
+    \[\frac{x^2-9}{x-3}\]
+    \[\frac{3p-12}{p^2-16}\]
+    \[\frac{z^3+3z^2+2z+6}{z^2+5z+6}\]
+  \end{examplebox}
+
+  \subsection{Rational Expressions Operations}
+  We can still do normal operations on rational expressions (like all other expressions)
+  For example we can multiply rational expression. 
+  Like multiplying fractions it is useful to cancel common factors as much as possible.
+  \begin{examplebox}
+    \[\frac{x-4}{4} * \frac{12x}{x^2-16}= \frac{3x}{x+4}\]
+    \[\frac{z^2-4}{3z-2} * \frac{3z^2+7z-6}{z^2+z-6}\]
+  \end{examplebox}
+
+  We also divide rational expressions just like dividing fractions, i.e. we flip the second fraction over and then multiply.
+  Note however that the second fraction's numerator cannot be 0 since that would also create a divide by 0. 
+  \begin{examplebox}
+    \[\frac{z^2-25}{10z} \div \frac{z^2-10z +25}{5z}\]
+    \[\dfrac{\dfrac{4z^2+12z+9}{8z+16}}{\dfrac{4z^2+12z+9}{12z+24}}\]
+  \end{examplebox}
+
+  \section{7.2 Graphs of Equations; Relations (14.1, 14.2)}
+  If you guys remember from our discussion on graphs, we said that every function of 2 variables can have potentially infinite solutions.
+  We can visualize the infinitely many solutions using curves on the Cartesian coordinate system. 
+  Each point on the curve represents one solution to the equation. 
+  \begin{examplebox}
+    Let's consider the non-linear equation $y=x^3-3x$ and check if the following points are in the solution set:
+    $(2,2),(3,8),(-3,-18),(0,0)$
+  \end{examplebox}
+
+  We can create the curve representing all solutions just by plotting a few solutions and connecting the dots.
+  \begin{examplebox}
+    Let's use the points in the interval $x \in [-3,3]$ to plot the solutions of the following equations.
+    \[y=x-2\]
+    \[y = |x|-2\]
+    \[y=x^3-2\]
+  \end{examplebox}
+
+  \subsection{Interpreting Graphs}
+  Since graphs represent information about the solution of an equation, it is important to interpret different plots.
+  We can identify $x$ and $y$ intercepts by checking when the lines touch either the $x$ or $y$ axes.
+  Let's look problem 58 on \textbf{page 980}
+  Let's also try problem 64 which asks use to interpret some information from a graph. 
+
+  \subsection{Vocabulary of Graphs}
+  We are now going to define some vocabulary related to graphs.
+  \begin{definitionbox} [Relation]
+    If there is a method for relating elements from one set $x$ to another set $y$, 
+    we say that there is a \textbf{Relation} between $x$ and $y$
+  \end{definitionbox}
+  In the last graph we looked at we saw that the position of the projectile depends on time. 
+  We would say there is a relation between time and the projectile position.
+  \begin{definitionbox} [Correspondence]
+    If there exists a relation between $x$ and $y$ and $x$ is my independent variable, i.e. the one that changes on its own,
+    we say $x$ \textbf{corresponds} to $y$ or $y$ \textbf{depends} on $x$.
+    This can be represented by the notation:
+    \[x \rightarrow y\]
+  \end{definitionbox}
+  In some cases it can be difficult to tell which variable is dependent or independent.
+  It is helpful to think about which variable will change on its own and which changes as a result of the first. 
+  \begin{definitionbox} [Domain]
+    The set of all possible values the independent variable can take is called the \textbf{domain}
+  \end{definitionbox}
+  \begin{definitionbox} [Range]
+    The set of all possible dependent variable values is called the \textbf{range}.
+  \end{definitionbox}
+
+  \subsection{Expressing Relations}
+  Relations can be represented using ordered pairs. 
+  \begin{examplebox}
+    Lets look at example 18 on \textbf{page 986}
+    It gives us a relation between region of a country and average annual income.
+    We can represent this relation using the ordered pairs:
+    \[\left\{ \begin{matrix}(\text{NE},59210),(\text{MW},54267), \\(\text{South},49655),(\text{West},57688)\end{matrix} \right\}\]
+    In this example both the domain and range only have 4 values each.  
+  \end{examplebox}
+
+  We can also represent relations using mappings.
+  Mappings are created just by writing out the list of inputs and the list of outputs and drawing lines connecting them.
+  Lets look at problem 22 on textbf{page 986}.
+
+  \subsection{Determining Domain and Range of a Relation}
+  For small problems we can find the domain and range by just listing all possible independent and dependent variables.
+  \begin{examplebox}
+    Let's look at problem 26, we have a series of points and we are asked to find the domain and range.
+    We can find the domain and range by just listing all possible inputs and outputs. 
+  \end{examplebox}
+
+  When we have relation that is defined by an equation we typically have an infinite number of input-output pairs so listing them out is impossible.
+  For problems like these we represent all domain and range values using interval notation. 
+  \begin{examplebox}
+    For problem 30 we have an infinite number of solutions represented by the oval. 
+    The domain and range are still bounded however, 
+    there is a minimum input value for which the relation holds and a maximum.
+  \end{examplebox}
+
+  \subsection{Graphing a Relation Defined by an Equation}
+  The domain of a relation defined by an equation is the set of inputs ($x$) for which the equation is defined.
+  You should start with the assumption the domain of an equation is all real numbers, and then remove values that cause the expression to be undefined. 
+  We saw earlier that anything that causes a 0 in the denominator is outside of the domain of a rational expression.
+  The range of an equation is all possible output ($y$) values that can result from any input into the equation. 
+  \begin{examplebox}
+    \[y=-\frac{1}{2}x+2\]
+    \[y = -2x^2+8\]
+    \[y = -|x|\]
+  \end{examplebox}
+
+  \section{7.3 Introduction to Functions and their Graphs (14.3, 14.4)}
+  \subsection{Vocabulary of Functions}
+  We are going to start this section with another definition.
+  \begin{definitionbox} [Function]
+    A \textbf{function} is a relation where each input corresponds to exactly one output. 
+    One output can be reached by multiple inputs but each input should only have a single output.
+    If I draw a map each element of the domain should point to only one element of the range. 
+    We typically use the symbol $f(x)$ where $x$ is the independent variable to denote a function of $x$.
+    This notation is read "$f$ of $x$".
+    
+    Different inputs may produce the same output however. 
+  \end{definitionbox}
+
+  \subsection{Identifying Functions}
+  Let's look at problems 26 and 32 on \textbf{page 996} and try to determine if these relations represent functions.
+  How about equations, can we figure out if an equation represents a function?
+  \begin{examplebox}
+    \[6x-3y=12\]
+    \[y^2=x\]
+  \end{examplebox}
+
+  We can use the \textbf{vertical line test} to determine if a curve represents a function. 
+  If I have a graph and I use a draw a vertical line, the vertical line should only intercept the solution curve in one location. 
+  Let's practice this on problems 48 and 50 on \textbf{page 997}
+
+  \subsection{Evaluating Functions}
+  Now that we know what is and is not a function, what can we do with them? 
+  since functions are algebraic expressions we can evaluate them at a given input. 
+  Using our new function notation $f(x)$ we can denote that we want to specify an input value by changing the x in the parenthesis. 
+  Lets do some examples
+  \begin{examplebox}
+    Find $f(0), f(3)$ and $f(-2)$ for the following functions.
+    \[f(x) = 3x+1\]
+    \[f(x) = 2x^2+5x\]
+  \end{examplebox}
+  The input can also be an entire expression. 
+  \begin{examplebox}
+    Find $f(3t+1)$ if 
+    \[f(x) = 2x-1\]
+  \end{examplebox}
+  Let's also look at problems 64 and 72 on \textbf{997}.
+
+  \subsection{Properties of Functions}
+  There are some things to remember about functions.
+  \begin{itemize}
+    \item Each element, $x$, of the domain corresponds to exactly one element, $y$, in the range.
+    \item Letters such as $f$ are used to denote the function which is the rule for converting an input $x$ in the domain to an output $f(x)$ in the range
+    \item If we have $y=f(x)$ we say, $y$ is a function of $x$. 
+    Then $x$ is the independent variable or \textbf{argument} of $f$ and $y$ is the dependent variable or the value of $f$ at $x$
+  \end{itemize}
+
+  The domain of a function is a the set of all values of the input $x$ for which the function is defined.
+  \begin{examplebox}
+    Find the domain of:
+    \[G(x) = -8x+3\]
+    \[H(q) = \frac{1}{6q+5}\]
+  \end{examplebox}
+  When finding domains we want to look for places we can have divide by 0 or square root of a negative number. 
+
+  \subsection{Applications of Functions}
+  Let's look at some application problems (86 and 92) \textbf{Page 998}
+
+  \subsection{Graphs of Functions}
+  We call the graph of the equation $y=f(x)$ the graph of $f(x)$.
+  \begin{examplebox}
+    Let's try graphing: 
+    \[H(x) = |x+1|\]
+    \[h(x) = x^3 -3\]
+  \end{examplebox}
+  \textbf{Page 1004} has bunch of special functions that we should memorize. 
+  
+  We can look at the graphs on \textbf{page 1006} and try to determine the domain, range, intercepts, and zeros of the functions.
+  Let's look at problems 28, 34, 40, and 58. 
+\end{multicols}
+\chapter{8: Radicals and Quadratic Equations}
+\begin{multicols}{2}
+  \section{8.1 Square Roots (15.1)}
+  \subsection{Vocabulary of Square Roots}
+  Let's discuss some vocabulary associated with square roots
+  \begin{definitionbox} [Square and Square Root]
+    A number raised to the power of two is said to \textbf{squared}. 
+    For example, $5^2=25$ is read $5$ squared. 
+    The inverse operation is called the square root, the square root of $25$ is $5$ or $-5$
+  \end{definitionbox}
+
+  Every \emph{positive} real number has 2 square roots, one positive and one negative. 
+  \begin{definitionbox} [Principle Square Root]
+    The non-negative square root of a number is called the \textbf{Principle Square Root}. 
+    
+    Note we use non-negative since the principle square root of $0$ is $0$
+  \end{definitionbox}
+
+  \begin{definitionbox} [Radical]
+    The \textbf{radical} symbol, $\sqrt{a}$ is used to indicate the \textbf{principle square root}.
+    The number inside the radical symbol is called the \textbf{Radicand}
+  \end{definitionbox}
+
+  To evaluate a square root, we want to answer the question, what non-negative number, when squared gives me the radicand. 
+  \begin{definitionbox} [perfect square]
+    A number is called a \textbf{perfect square} if its principle square root is rational. 
+    For example $\dfrac{9}{4}$ is a perfect square.
+  \end{definitionbox}
+
+  Note square roots are the same as a $\dfrac{1}{2}$ power. 
+  \[\sqrt{a} = a^{1/2}\]
+  Assuming $a \geq 0$ in the real number system. 
+  
+  \subsection{Properties of Square Roots}
+  There are some properties of square roots:
+  \begin{itemize}
+    \item Negative numbers do not have square roots (in the real number system).
+    \item The square root of any number that is not a perfect square is \emph{irrational}. 
+    \item For any real number $\sqrt{a^2}=|a|$, For any positive number $[\sqrt{c}]^2=c$
+    \item $\sqrt{0}=0$ 
+    \item Every positive number has 2 square roots but one principle square root. 
+  \end{itemize}
+
+  \begin{examplebox}
+    Determine the following
+    \[-\sqrt{144} = -12\]
+    \[(\sqrt{3.7})^2 = 3.7\]
+  \end{examplebox}
+
+  \begin{examplebox}
+    Are the following numbers real? If so, are they also rational.
+    \[\sqrt{121}\]
+    \[\sqrt{24}\]
+    \[\sqrt{-64}\]
+  \end{examplebox}
+
+  \begin{examplebox}
+    Find the square roots of the following expressions
+    \[\sqrt{(-13)^2}\]
+    \[\sqrt{(x-8)^2}\]
+    \[\sqrt{9z^2-24z+16}\]
+  \end{examplebox}
+
+\section{8.2 nth roots and Rational Exponents (15.2)}
+We can raise numbers to powers other than 2 right?
+Then we need to define inverse operations of those as well. 
+\begin{definitionbox} [Principle $n$th Root]
+  The principle $n$th root is defined as
+  \[\sqrt[n]{a} = a^{1/n}\]
+\end{definitionbox}
+In other words, the $n$th root is the value of $b$ that solves $a=b^n$.
+If $n$ is even and $a$ is negative, there is no solution. 
+
+If $\sqrt[n]{a}$ exists then
+\[a^{m/n} = \sqrt[n]{a^m} = (\sqrt[n]{a})^m\]
+
+
+There is a simple rule for simplifying $\sqrt[n]{a^n}$
+\[\sqrt[n]{a^n} = \begin{cases}
+  |a| & \text{For any even n} \\
+  a & \text{For any odd n}
+\end{cases}\]
+
+\begin{examplebox}
+  \[\sqrt[5]{a^5} = a\]
+  \[-\sqrt[3]{(6z-5)^3} = -6z+5\]
+\end{examplebox}
+
+We can now combine fractional powers we are learning here with negative powers from a few classes ago
+\[a^{-m/n} = \dfrac{1}{\sqrt[n]{a^m}}\]
+
+\begin{examplebox}
+  \[\sqrt[3]{216} = 6\]
+  \[-\sqrt[4]{256} = -4\]
+  \[-\sqrt[5]{-1024} = 4\]
+\end{examplebox}
+
+\begin{examplebox}
+  \[16^{1/2}\]
+  \[-81^{1/4}\]
+  \[(-81)^{1/2}\]
+\end{examplebox}
+
+Let's try converting radicals with the nicer rational exponents.
+\begin{examplebox}
+  \[\sqrt[5]{2y}\]
+  \[\sqrt{w/2}\]
+  \[\sqrt[3]{p^5}\]
+  \[\sqrt[4]{(3pq)^7}\]
+\end{examplebox}
+
+Using fractions can help us evaluate expressions of the form $a^{m/n}$
+\begin{examplebox}
+  \[25^{3/2}\]
+  \[(-125)^{2/3}\]
+  \[121^{-1/2}\]
+  \[27^{-4/3}\]
+\end{examplebox}
+
+For non-perfect roots, all we can do is approximate them using a calculator 
+\begin{examplebox}
+  \[\sqrt[4]{2}\]
+  \[5^{1/2}\]
+  \[100^{0.25}\]
+\end{examplebox}
+
+\subsection{Simplifying Expressions Using Laws of Exponents (15.3)}
+This section is going to be heavy with examples.
+Simplifying expressions with rational exponents just means writing them with the minimum number of positive exponents.
+\begin{examplebox}
+  \[3^{1/3}*3^{5/3}\]
+  \[9^{-5/4}*9^{1/3}\]
+  \[(36^{-14}*9^{3/4})^{-2}\]
+  \[(a^{4/3}b^{-1/2})(a^{-2}b^{5/2})\]
+  \[\dfrac{y^{1/5}}{y^{9/10}}\]
+  \[\left(\dfrac{64m^{1/2}n}{m^{-2}n^{4/3}} \right)^{1/2}\]
+  \[\left(\dfrac{27x^{1/2}y^{-1}}{y^{-2/3}x^{-1/2}} \right)^{1/3} - \left(\dfrac{4x^{1/3}y^{4/9}}{x^{-1/3}y^{2/3}} \right)^{1/2}\]
+\end{examplebox}
+
+Warning: \[(a+b)^{1/2} \neq a^{1/2} + b^{1/2}\]
+
+\begin{examplebox}
+  \[\sqrt[3]{x^6}\]
+  \[\sqrt{25x^4y^6}\]
+  \[\dfrac{\sqrt[3]{y^2}}{\sqrt[4]{y}}\]
+  \[\sqrt[4]{p^3}*\sqrt[3]{p}\]
+  \[\sqrt[3]{\sqrt{x^3}}\]
+  \[\dfrac{\sqrt[4]{49}}{\sqrt{7}}\]
+\end{examplebox}
+
+\section{8.4 Simplifying Radical Expressions Using Properties of Radicals (15.4)}
+  Last class we discussed radicals, including some important vocabulary.
+  We learned the difference between a root and a principal root.
+  Then we learned how to rewrite radicals using rational exponents.
+
+  \subsection{Using the Product Property to Multiply Radical Expressions}
+  Now that we know radicals are just exponents, we can begin applying several exponent rules from Section 5.
+  One of the most important is the \textbf{product property}.
+
+  \begin{theorembox}[Product Property]
+    For real numbers $a$ and $b$, and index $n$:
+    \[
+      \sqrt[n]{ab} = \sqrt[n]{a}\,\sqrt[n]{b}
+    \]
+    Note: This only holds if $a$ and $b$ are positive if $n$ is even. 
+  \end{theorembox}
+
+  Let's look at some examples:
+  \begin{examplebox}
+    \[
+      \sqrt[3]{-5}\,\sqrt[3]{7}
+    \]
+    \[
+      \sqrt{3a}\,\sqrt{5b}
+    \]
+    \[
+      \sqrt[3]{\frac{-9x^2}{4}} \, \sqrt[3]{\frac{4}{3x}}, \quad x \neq 0
+    \]
+  \end{examplebox}
+
+  \subsection{Steps for Simplifying Radical Expressions}
+  We can use the product rule in reverse to simplify radicals.  
+  The goal is to extract the \textbf{largest perfect power} from the radicand.
+
+  Recall:
+  \[
+    \text{Perfect squares: } 1,4,9,16,25,36,49,64,\ldots
+  \]
+  \[
+    \text{Perfect cubes: } 1,8,27,64,125,\ldots
+  \]
+  Finally, last class we noted:
+  \[\sqrt[3]{x^3}=x \qquad \sqrt{x^2}=|x|\]
+
+  \begin{examplebox}
+    \[
+      \sqrt{50} = \sqrt{25 \cdot 2} = \sqrt{25}\sqrt{2} = 5\sqrt{2}
+    \]
+  \end{examplebox}
+
+  Page 1085 outlines this process in more detail.
+  In summary:
+  \begin{itemize}
+    \item Factor the radicand.
+    \item Identify the largest perfect power.
+    \item Pull the perfect power outside of the radical.
+    \item Leave the non-perfect-power factor inside the radical.
+  \end{itemize}
+
+  \subsection{More Practice Using the Product Property}
+  \begin{examplebox}
+    \[
+      \sqrt{20a^2}
+    \]
+    \[
+      \sqrt{98w^8}
+    \]
+    \[
+      \sqrt{75x^6y}
+    \]
+    \[
+      \sqrt[3]{8a^3 + 8b^3}
+    \]
+    \[
+      \frac{10 - \sqrt{75}}{5}
+    \]
+    \[
+      \sqrt{3}\,\sqrt{12}
+    \]
+    \[
+      \sqrt[5]{-27x^4y^2}\;\cdot\;\sqrt[5]{18x^3y^4}
+    \]
+    \[
+      \sqrt[3]{9(a+b)^2}\,\sqrt[3]{6(a+b)^5}
+    \]
+  \end{examplebox}
+
+  \subsection{Using the Quotient Property to Simplify Radical Expressions}
+  Just as with exponents, radicals also follow a quotient property.
+
+  \begin{theorembox}[Quotient Property]
+    \[
+      \sqrt[n]{\frac{a}{b}} = \frac{\sqrt[n]{a}}{\sqrt[n]{b}}, \qquad b \neq 0
+    \]
+  \end{theorembox}
+
+  For radical quotient we need to remember two different restrictions on the domain:
+  For even roots:
+  \[
+    \text{radicand} \ge 0, \quad \text{denominator} \neq 0
+  \]
+
+  \begin{examplebox}
+    \[
+      \sqrt{\frac{5}{36}}
+    \]
+    \[
+      \sqrt{\frac{-32a^{15}}{243b^{10}}}
+    \]
+    \[
+      \frac{\sqrt[4]{64}}{\sqrt[4]{4}}
+    \]
+    \[
+      \frac{\sqrt[3]{-128x^8}}{\sqrt[3]{2x^{-1}}}
+    \]
+  \end{examplebox}
+
+\section{8.5 Functions Involving Radicals (15.7)}
+  Section 8.5 combines our understanding of functions with our work on radicals.
+
+  \subsection{Evaluating Functions Involving Radicals}
+  To evaluate a radical function, substitute the input like any other function.
+
+  \begin{examplebox}
+    For $g(x) = -\sqrt{4x+5}$, find:
+    \[
+      g(1), \quad g(10), \quad g\!\left(\frac{1}{8}\right)
+    \]
+
+    For $H(z) = \sqrt[3]{\frac{3z}{z+5}}$, find:
+    \[
+      H(3), \quad H(4), \quad H(-1)
+    \]
+  \end{examplebox}
+
+  \subsection{Finding the Domain of Radical Functions}
+  Square root functions require the radicand to be nonnegative.
+  % Very important rule — add explicitly:
+  For a square-root function:
+  \[
+    f(x) = \sqrt{g(x)} \quad \Rightarrow \quad g(x) \ge 0
+  \]
+
+  Cube root functions accept all real numbers.
+
+  \begin{examplebox}
+    \[
+      g(x) = \sqrt{3x + 7}
+    \]
+    \[
+      g(x) = \sqrt{x + 9}
+    \]
+    \[
+      H(x) = \sqrt[3]{\frac{x - 5}{x + 2}}
+    \]
+  \end{examplebox}
+
+  \subsection{Graphing Functions Involving Square Roots}
+  % Teaching note: emphasize the starting point!
+  The graph of a square-root function begins where the radicand becomes zero.
+
+  To graph:
+  \begin{itemize}
+    \item find the starting point (solve radicand = 0)
+    \item plot several points
+    \item determine the range
+  \end{itemize}
+
+  \begin{examplebox}
+    \[
+      g(x) = \sqrt{x + 5}
+    \]
+    \[
+      g(x) = \sqrt{x} - 2
+    \]
+    \[
+      F(x) = \sqrt{-x}
+    \]
+  \end{examplebox}
+
+  \subsection{Graphing Functions Involving Cube Roots}
+  % Teaching note: remind S-shape and no domain restrictions
+  Cube root functions:
+  \begin{itemize}
+    \item have domain all real numbers,
+    \item have the characteristic S-shape,
+    \item pass through the horizontal shift of the origin.
+  \end{itemize}
+
+  \begin{examplebox}
+    \[
+      g(x) = \sqrt[3]{x - 4}
+    \]
+    \[
+      3\sqrt[3]{x}
+    \]
+  \end{examplebox}
+
+
+  \section{8.6 Solving Quadratic Equations Using Square Roots and Completing the Square (16.1)}
+  We are now going to shift our focus back to polynomials—specifically quadratic polynomials, which are degree 2.
+  Our earlier work with polynomials and radicals will help us solve quadratic equations more effectively.
+
+  \subsection{Solving Quadratic Equations Using the Square Root Property}
+  We begin with quadratics of the form:
+  \[
+    x^2 = k
+  \]
+  These can be solved using the \textbf{square root property}.
+  Recall:
+  \begin{theorembox} [Square Root Property]
+    \[
+      x^2 = k \quad \Rightarrow \quad x = \pm\sqrt{k}
+    \]
+  \end{theorembox}
+
+  Let's begin with a simple example:
+  \begin{examplebox}
+    \[
+      x^2 - 16 = 0
+    \]
+    Factoring works here:
+    \[
+      (x+4)(x-4) = 0 \quad \Rightarrow \quad x = \pm 4
+    \]
+
+    But factoring only works cleanly when 16 is a perfect square.  
+    What about:
+    \[
+      x^2 - 15 = 0
+    \]
+    Then:
+    \[
+      x^2 = 15 \quad \Rightarrow \quad x = \pm\sqrt{15}
+    \]
+  \end{examplebox}
+
+  \textbf{Page 1142} outlines the formal steps for this method.
+
+  \subsection{More Examples Using the Square Root Property}
+  \begin{examplebox}
+    \[
+      x^2 = 81
+    \]
+    \[
+      5y^2 = 32
+    \]
+    \[
+      5(x-3)^2 + 2 = 27
+    \]
+    \[
+      q^2 - 6q + 9 = 16
+    \]
+  \end{examplebox}
+
+  \subsection{Perfect Square Trinomials (pg. 1144)}
+  The last example above worked easily because the expression was already a \textbf{perfect square trinomial}.
+  
+  Recall: a trinomial of the form
+  \[
+    ax^2 + bx + \left(\frac{b}{2a}\right)^2
+  \]
+  is a perfect square trinomial and factors as:
+  \[
+    a\left(x + \frac{b}{2a}\right)^2
+  \]
+
+  % Teaching note:
+  % Quickly identify "middle term = 2ab" patterns during lectures.
+
+  \subsection{Solving Quadratic Equations by Completing the Square}
+  Using algebra, we can convert \emph{any} quadratic expression into a perfect square trinomial.
+  This process is called \textbf{completing the square}.
+
+  \textbf{Page 1146} outlines the steps, but we will practice them directly.
+
+  \subsection{Completing the Square in One Variable}
+  For each expression below, determine what constant must be added to complete the square.
+
+  \begin{examplebox}
+    \[
+      p^2 - 4p
+    \]
+    \[
+      z^2 - \frac{1}{3}z
+    \]
+  \end{examplebox}
+
+  \subsection{Solving Quadratic Equations by Completing the Square}
+  \begin{examplebox}
+    \[
+      y^2 + 36 = 18
+    \]
+    \[
+      2y^2 - 2y - 1 = 0
+    \]
+  \end{examplebox}
+
+  % Teaching note: Remind students that after completing the square,
+  % they will use the square root property again.
+  \subsection{Solving Problems Using the Pythagorean Theorem}
+  We now apply our exact radical-solving skills to problems involving the Pythagorean Theorem:
+  \[
+    a^2 + b^2 = c^2
+  \]
+
+  We will keep answers in exact radical form (no decimals).
+
+  \begin{examplebox}
+    \[
+      a = 7,\; b = 24
+    \]
+    \[
+      a = 3,\; b = 3
+    \]
+    \[
+      a = 4,\; c = 10
+    \]
+  \end{examplebox}
+
+  \section{8.7 Solving Quadratic Equations by the Quadratic Formula (16.2)}
+  Last class we learned how to complete the square, and we mentioned that 
+  completing the square works for \textit{any} quadratic polynomial.
+  Since we know completing the square always produces a solution, we can apply
+  that method to the most general quadratic and obtain a universal formula.
+
+  \subsection{Presenting the Quadratic Formula}
+  Begin with the general quadratic equation:
+  \[
+    ax^2 + bx + c = 0
+  \]
+  Completing the square for the general case produces the \textbf{quadratic formula}:
+  \begin{theorembox}
+    For any quadratic polynomial equation of the form $ax^2+bx+c=0$, we can define the solution as
+    \[
+      x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+    \]
+  \end{theorembox}
+
+
+  % Teaching note:
+  % Briefly recap completing the square to show where the formula comes from.
+  This formula now allows us to solve any quadratic without factoring or completing the square manually.
+
+  \subsection{Steps for Solving a Quadratic Using the Quadratic Formula}
+  To solve an equation of the form $ax^2 + bx + c = 0$:
+  \begin{itemize}
+    \item Identify $a$, $b$, and $c$.
+    \item Compute the discriminant $\Delta = b^2 - 4ac$.
+    \item Substitute into 
+          \[
+            x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+          \]
+  \end{itemize}
+
+  \begin{examplebox}
+    \[
+      p^2 - 4p - 32 = 0
+    \]
+    \[
+      x + \frac{1}{x} = 3
+    \]
+    \[
+      2z^2 + 7 = 4z
+    \]
+  \end{examplebox}
+
+  \subsection{The Discriminant: Using It to Determine the Nature of Solutions}
+  \begin{definitionbox} [Discriminant]
+    The expression inside the square root of the quadratic formula
+    \[
+      b^2 - 4ac,
+    \]
+    is called the \textbf{discriminant}.
+  \end{definitionbox}
+
+  The discriminant tells us the type and number of solutions:
+  \begin{itemize}
+    \item If $b^2 - 4ac < 0$, the square root is negative  
+          $\Rightarrow$ no real solutions (two complex solutions).
+    \item If $b^2 - 4ac = 0$, the plus/minus values are identical  
+          $\Rightarrow$ one real solution (a repeated root).
+    \item If $b^2 - 4ac > 0$, the expression under the root is positive  
+          $\Rightarrow$ two distinct real solutions.
+  \end{itemize}
+
+  Furthermore:
+  \begin{itemize}
+    \item If $b^2 - 4ac$ is a perfect square, then the solutions are rational.
+    \item If not a perfect square, the solutions are irrational.
+  \end{itemize}
+
+  Page 1158 discusses this classification in detail.
+
+  \subsection{Using the Discriminant: Examples}
+  Determine how many solutions each equation has, and what type.
+
+  \begin{examplebox}
+    \[
+      p^2 + 4p - 2
+    \]
+    \[
+      16x^2 + 24x + 9 = 0
+    \]
+    \[
+      10w^2 = 3
+    \]
+  \end{examplebox}
+
+  \subsection{Solving Quadratic Equations Using the Method That Works Best}
+  Now we combine everything: factoring, completing the square, the quadratic formula, or isolating the squared term.
+  Choose whichever method is fastest.
+
+  \begin{examplebox}
+    \[
+      4p^2 + 5p = 9
+    \]
+    \[
+      5m - 4 = \frac{5}{m}
+    \]
+    \[
+      \frac{1}{2}x^2 + \frac{3}{4}x - 1 = 0
+    \]
+  \end{examplebox}
+
+  \subsection{Modeling and Solving Problems Involving Quadratic Equations}
+  Applications of quadratic equations appear frequently:
+  motion problems, geometry problems, area problems, and optimization. 
+
+  \begin{examplebox}
+    See examples 88, 92, and 96 on \textbf{Pages 1164–1165}.
+  \end{examplebox}
+
+
+\end{multicols}
 
 \end{document}
